@@ -23,25 +23,35 @@ a:hover {
   color: var(--accent);
 }
 
-/* Sidebar Desplegable / Flotante */
+/* ==========================================
+   SIDEBAR DESPLEGABLE / FLOTANTE (CORREGIDO)
+   ========================================== */
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
-  width: 260px;
+  width: 75px; /* Ancho colapsado inicial exacto para los íconos */
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 0.5rem;
   display: flex;
   flex-direction: column;
   z-index: 1000;
-  transition: var(--transition);
+  overflow: hidden; /* Oculta todo lo que desborde cuando está cerrada */
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto Hover: se expande suavemente */
+.sidebar:hover {
+  width: 260px;
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
 }
 
 .sidebar-header {
   margin-bottom: 2rem;
   padding: 0 0.5rem;
+  height: 32px;
 }
 
 .sidebar-brand {
@@ -49,7 +59,8 @@ a:hover {
   font-weight: 800;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.75rem;
+  white-space: nowrap;
 }
 
 .logo-icon {
@@ -57,11 +68,28 @@ a:hover {
   color: #fff;
   width: 32px;
   height: 32px;
+  min-width: 32px; /* Evita que el ícono se deforme */
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 900;
+}
+
+/* Ocultar textos del logo y de los links por defecto */
+.logo-text, 
+.sidebar-label {
+  opacity: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Mostrar textos al hacer hover sobre la sidebar */
+.sidebar:hover .logo-text,
+.sidebar:hover .sidebar-label {
+  opacity: 1;
+  visibility: visible;
 }
 
 .logo-text {
@@ -81,12 +109,21 @@ a:hover {
 .sidebar-link {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 1rem;
+  gap: 1rem;
+  padding: 0.75rem 0.85rem;
   color: var(--text-muted);
   border-radius: var(--radius-md);
   font-weight: 500;
   transition: var(--transition);
+  height: 44px;
+  white-space: nowrap;
+}
+
+.sidebar-icon {
+  font-size: 1.2rem;
+  min-width: 24px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .sidebar-link:hover {
@@ -106,12 +143,14 @@ a:hover {
   margin: 1rem 0;
 }
 
-/* Envoltorio principal para evitar colisión con Sidebar */
+/* ==========================================
+   CONTENIDO PRINCIPAL
+   ========================================== */
 .main-content, .container {
-  margin-left: 260px;
+  margin-left: 75px; /* Coincide perfectamente con el ancho colapsado de la sidebar */
   padding: 2rem;
   min-height: 100vh;
-  transition: var(--transition);
+  transition: margin-left 0.3s ease;
 }
 
 header {
@@ -157,17 +196,19 @@ header {
   color: var(--accent);
 }
 
-/* Media Queries */
+/* ==========================================
+   MEDIA QUERIES RESPONSIVE
+   ========================================== */
 @media (max-width: 992px) {
   .sidebar {
-    width: 80px;
+    width: 75px;
     padding: 1.5rem 0.5rem;
   }
   .sidebar-label, .logo-text {
     display: none;
   }
   .main-content, .container {
-    margin-left: 80px;
+    margin-left: 75px;
     padding: 1.25rem;
   }
 }

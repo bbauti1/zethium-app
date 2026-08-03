@@ -237,3 +237,31 @@ tr:hover td {
   color: var(--text-muted);
   font-size: 0.85rem;
 }
+
+/* ==========================================
+   CUSTOM SCROLLBAR (Para tablas responsivas)
+   ========================================== */
+.table-responsive::-webkit-scrollbar {
+  height: 8px; /* Altura de la barra horizontal */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+  transition: var(--transition);
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Compatibilidad con Firefox */
+.table-responsive {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-secondary);
+}
