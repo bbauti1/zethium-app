@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Métricas Generales</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/metrics.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <span class="logo-icon">Z</span><span class="logo-text">ethium<span>.</span></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="sidebar-icon">⊞</span>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+      <a href="crosscheck.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-label">Panel Cross-Check</span>
+      </a>
+      <a href="metricas.html" class="sidebar-link active">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas Generales</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="correcciones.html" class="sidebar-link">
+        <span class="sidebar-icon">✏️</span>
+        <span class="sidebar-label">Correcciones</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="btn-back">
+        <span>←</span> Volver al Dashboard Principal
+      </a>
+    </nav>
+
+    <header>
+      <h1 class="brand-title">Zethium <span>/ Métricas</span></h1>
+      <p class="brand-subtitle">Resumen de volumen, calidad e indicadores semanales por agente</p>
+    </header>
+
+    <!-- Barra de Filtro -->
+    <section class="filter-bar">
+      <div class="filter-group">
+        <div class="field-item">
+          <label for="monthSelect">Mes a auditar</label>
+          <select id="monthSelect" class="filter-control">
+            <option value="2026-07" selected>Julio 2026</option>
+            <option value="2026-06">Junio 2026</option>
+            <option value="2026-05">Mayo 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="section-label" style="margin-bottom: 0; align-self: center;">Filtrar por Período:</span>
+        <div class="quick-date-pills">
+          <button class="pill-btn active">Todo el Mes</button>
+          <button class="pill-btn">Semana 1</button>
+          <button class="pill-btn">Semana 2</button>
+          <button class="pill-btn">Semana 3</button>
+          <button class="pill-btn">Semana 4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjetas KPI -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-title">Reviews Totales</span>
+        <span class="kpi-value">1,845</span>
+        <span class="kpi-subtext">+8% vs. el mes anterior</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">Errores Críticos</span>
+        <span class="kpi-value" style="color: #ef4444;">2</span>
+        <span class="kpi-subtext">-50% vs. el mes anterior</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">Errores Menores</span>
+        <span class="kpi-value" style="color: #f59e0b;">7</span>
+        <span class="kpi-subtext">Calidad dentro del rango</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">Tasa de Confirmación</span>
+        <span class="kpi-value">94.2%</span>
+        <span class="kpi-subtext">Calidad global de audiciones</span>
+      </div>
+    </section>
+
+    <!-- Gráficos -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h2 class="chart-title">Distribución por Plataforma</h2>
+        <canvas id="platformChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2 class="chart-title">Comparativa de Errores por Semana</h2>
+        <canvas id="activityChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Tabla por Agente -->
+    <main class="card">
+      <h2 class="chart-title">Rendimiento e Indicadores de Calidad por Agente</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Agente</th>
+              <th>Errores Críticos</th>
+              <th>Errores Menores</th>
+              <th>Cross-Checks Realizados</th>
+              <th>Calidad / Efectividad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bautista</strong></td>
+              <td><span style="color: #10b981; font-weight: 700;">0</span></td>
+              <td>2</td>
+              <td>32</td>
+              <td>98%</td>
+            </tr>
+            <tr>
+              <td><strong>Pedro</strong></td>
+              <td><span style="color: #ef4444; font-weight: 700;">1</span></td>
+              <td>3</td>
+              <td>29</td>
+              <td>95%</td>
+            </tr>
+            <tr>
+              <td><strong>Federico</strong></td>
+              <td><span style="color: #ef4444; font-weight: 700;">1</span></td>
+              <td>2</td>
+              <td>25</td>
+              <td>92%</td>
+            </tr>
+            <tr>
+              <td><strong>Líder</strong></td>
+              <td><span style="color: #10b981; font-weight: 700;">0</span></td>
+              <td>0</td>
+              <td>56</td>
+              <td>100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/metric-charts.js"></script>
+</body>
+</html>

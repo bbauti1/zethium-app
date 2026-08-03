@@ -1,0 +1,15 @@
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.form-container-custom {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.correction-checkbox {
+  cursor: pointer;
+}

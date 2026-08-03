@@ -1,0 +1,39 @@
+:root {
+  /* Paleta Púrpura Elegante & Moderna */
+  --bg-primary: #0b0813;
+  --bg-secondary: #130f24;
+  --bg-surface: #1d1735;
+  --bg-card: #251e42;
+  --bg-card-hover: #2e2652;
+
+  --primary: #9d4edf;
+  --primary-hover: #7b2cbf;
+  --primary-light: rgba(157, 78, 223, 0.15);
+  
+  --accent: #e0aaff;
+  --accent-glow: rgba(224, 170, 255, 0.3);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #c4b5fd;
+  --text-muted: #8b80b6;
+
+  --border-color: rgba(157, 78, 223, 0.22);
+  --border-focus: #c77dff;
+
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+
+  --badge-bg: rgba(157, 78, 223, 0.18);
+  --badge-text: #e0aaff;
+
+  /* Elevaciones & Efectos */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(157, 78, 223, 0.35);
+
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

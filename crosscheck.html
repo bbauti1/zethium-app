@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Auditoría Cross-Check</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/crosscheck.css">
+</head>
+<body>
+
+  <!-- Sidebar Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <span class="logo-icon">Z</span><span class="logo-text">ethium<span>.</span></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="sidebar-icon">⊞</span>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+      <a href="crosscheck.html" class="sidebar-link active">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-label">Panel Cross-Check</span>
+      </a>
+      <a href="metricas.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas Generales</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="correcciones.html" class="sidebar-link">
+        <span class="sidebar-icon">✏️</span>
+        <span class="sidebar-label">Correcciones</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Envoltorio Principal -->
+  <main class="main-content">
+    <div class="container" style="margin-left:0; padding:0;">
+      <nav class="top-nav">
+        <a href="index.html" class="btn-back">
+          <span>←</span> Volver al Dashboard
+        </a>
+      </nav>
+
+      <header>
+        <div>
+          <h1 class="brand-title">Zethium <span>/ Panel de Cross-Check</span></h1>
+          <p class="brand-subtitle">Valida y audita los Not Founds asignados directamente desde la tabla</p>
+        </div>
+        <div>
+          <button class="btn-save-all" onclick="alert('Todos los cambios de la tabla fueron guardados.')">
+            Guardar Cambios
+          </button>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Not Founds Asignados para Auditoría</h2>
+          <span class="stats-badge">3 pendientes</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Plataforma</th>
+                <th>ID Review</th>
+                <th>Establecimiento</th>
+                <th>Cuenta</th>
+                <th>Usuario</th>
+                <th>Capturas Orig.</th>
+                <th style="min-width: 150px;">Estado Cross-Check</th>
+                <th style="min-width: 200px;">Observaciones</th>
+                <th>Captura Respaldo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="date-stamp">29/07/2026</span>
+                  <span class="date-subtext">10:15 hs</span>
+                </td>
+                <td><span class="badge-platform">Expedia</span></td>
+                <td class="id-code">89021482</td>
+                <td>Grand Hotel Central</td>
+                <td><span class="badge-account">acc_exp_01</span></td>
+                <td>Carlos M.</td>
+                <td>
+                  <div class="attachments-container">
+                    <a href="#" class="attachment-link">Img 1</a>
+                    <a href="#" class="attachment-link">Img 2</a>
+                  </div>
+                </td>
+                <td>
+                  <select class="table-select" onchange="updateSelectColor(this)">
+                    <option value="" disabled selected>Seleccionar...</option>
+                    <option value="ok">Bien marcado</option>
+                    <option value="error">Mal marcado</option>
+                    <option value="duda">Revisar con Líder</option>
+                  </select>
+                </td>
+                <td>
+                  <input type="text" class="table-input" placeholder="Añadir nota...">
+                </td>
+                <td>
+                  <div class="file-btn-wrapper">
+                    <button class="btn-upload-subtle">📎 Adjuntar</button>
+                    <input type="file" accept="image/*" onchange="this.previousElementSibling.innerText = '✅ Subida';">
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="date-stamp">29/07/2026</span>
+                  <span class="date-subtext">09:40 hs</span>
+                </td>
+                <td><span class="badge-platform">Booking</span></td>
+                <td class="id-code">34190112</td>
+                <td>Ocean View Resort</td>
+                <td><span class="badge-account">acc_bkg_03</span></td>
+                <td>Anna S.</td>
+                <td>
+                  <div class="attachments-container">
+                    <a href="#" class="attachment-link">Img 1</a>
+                    <a href="#" class="attachment-link">Img 2</a>
+                  </div>
+                </td>
+                <td>
+                  <select class="table-select status-ok" onchange="updateSelectColor(this)">
+                    <option value="ok" selected>Bien marcado</option>
+                    <option value="error">Mal marcado</option>
+                    <option value="duda">Revisar con Líder</option>
+                  </select>
+                </td>
+                <td>
+                  <input type="text" class="table-input" value="Confirmado, la review no existe en OTA." placeholder="Añadir nota...">
+                </td>
+                <td>
+                  <div class="file-btn-wrapper">
+                    <button class="btn-upload-subtle" style="border-color: var(--badge-text); color: var(--badge-text);">✅ Img_01.png</button>
+                    <input type="file" accept="image/*">
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="date-stamp">28/07/2026</span>
+                  <span class="date-subtext">18:22 hs</span>
+                </td>
+                <td><span class="badge-platform">TripAdvisor</span></td>
+                <td class="id-code">11045903</td>
+                <td>Urban Suite Hotel</td>
+                <td><span class="badge-account">acc_ta_02</span></td>
+                <td>John Doe</td>
+                <td>
+                  <div class="attachments-container">
+                    <a href="#" class="attachment-link">Img 1</a>
+                    <a href="#" class="attachment-link">Img 2</a>
+                  </div>
+                </td>
+                <td>
+                  <select class="table-select status-error" onchange="updateSelectColor(this)">
+                    <option value="ok">Bien marcado</option>
+                    <option value="error" selected>Mal marcado</option>
+                    <option value="duda">Revisar con Líder</option>
+                  </select>
+                </td>
+                <td>
+                  <input type="text" class="table-input" value="Encontrada en pág 2. Nombre abreviado." placeholder="Añadir nota...">
+                </td>
+                <td>
+                  <div class="file-btn-wrapper">
+                    <button class="btn-upload-subtle">📎 Adjuntar</button>
+                    <input type="file" accept="image/*" onchange="this.previousElementSibling.innerText = '✅ Subida';">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Dashboard por Integrante</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <span class="logo-icon">Z</span><span class="logo-text">ethium<span>.</span></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link active">
+        <span class="sidebar-icon">⊞</span>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+
+      <a href="crosscheck.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-label">Panel Cross-Check</span>
+      </a>
+
+      <a href="metricas.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas Generales</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="correcciones.html" class="sidebar-link">
+        <span class="sidebar-icon">✏️</span>
+        <span class="sidebar-label">Correcciones</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <div class="container">
+    <nav class="top-nav">
+      <a href="landing.html" class="btn-back">
+        <span>←</span> Volver a la Landing
+      </a>
+    </nav>
+
+    <header>
+      <div>
+        <h1 class="brand-title">Zethium <span>/ Dashboard</span></h1>
+        <p class="brand-subtitle">Control de Not Founds y asignación de Cross-Checks</p>
+      </div>
+      <div>
+        <a href="nuevo.html" class="btn-primary">
+          <span>+</span> Cargar Not Found
+        </a>
+      </div>
+    </header>
+
+    <section class="team-selector-section">
+      <span class="section-label">Seleccionar Vista por Integrante</span>
+      <div class="team-grid">
+        <div class="member-card active" onclick="selectMember(this, 'Todos')">
+          <div class="member-info">
+            <span class="avatar-dot"></span>
+            <span class="member-name">Todos</span>
+          </div>
+          <span class="member-count">12</span>
+        </div>
+
+        <div class="member-card" onclick="selectMember(this, 'Bautista')">
+          <div class="member-info">
+            <span class="avatar-dot"></span>
+            <span class="member-name">Bautista</span>
+          </div>
+          <span class="member-count">5</span>
+        </div>
+
+        <div class="member-card" onclick="selectMember(this, 'Pedro')">
+          <div class="member-info">
+            <span class="avatar-dot"></span>
+            <span class="member-name">Pedro</span>
+          </div>
+          <span class="member-count">4</span>
+        </div>
+
+        <div class="member-card" onclick="selectMember(this, 'Federico')">
+          <div class="member-info">
+            <span class="avatar-dot"></span>
+            <span class="member-name">Federico</span>
+          </div>
+          <span class="member-count">3</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="filter-group">
+        <div class="quick-date-pills">
+          <button class="pill-btn active">Hoy</button>
+          <button class="pill-btn">Últimos 7 días</button>
+          <button class="pill-btn">Este Mes</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="field-item">
+          <label for="dateFrom">Desde</label>
+          <input type="date" id="dateFrom" class="filter-control" value="2026-07-29">
+        </div>
+        <div class="field-item">
+          <label for="dateTo">Hasta</label>
+          <input type="date" id="dateTo" class="filter-control" value="2026-07-29">
+        </div>
+      </div>
+    </section>
+
+    <main class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="tableTitle">Mostrando Not Founds de: <span style="color: var(--badge-text);">Todos</span></h2>
+        <span class="stats-badge" id="statsCount">3 registros</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha de Ingreso</th>
+              <th>Plataforma</th>
+              <th>ID Review</th>
+              <th>Establecimiento</th>
+              <th>Cuenta</th>
+              <th>Usuario Review</th>
+              <th>Capturas</th>
+              <th>Reportado por</th>
+              <th>Asignado a (Cross-check)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr data-reporter="Bautista">
+              <td>
+                <span class="date-stamp">29/07/2026</span>
+                <span class="date-subtext">10:15 hs</span>
+              </td>
+              <td><span class="badge-platform">Expedia</span></td>
+              <td class="id-code">89021482</td>
+              <td>Grand Hotel Central</td>
+              <td><span class="badge-account">acc_exp_01</span></td>
+              <td>Carlos M.</td>
+              <td>
+                <div class="attachments-container">
+                  <a href="#" class="attachment-link">Img 1</a>
+                  <a href="#" class="attachment-link">Img 2</a>
+                </div>
+              </td>
+              <td><strong style="color: var(--text-muted);">Bautista</strong></td>
+              <td>
+                <div class="assignee-cell">
+                  <select class="select-assignee">
+                    <option>Bautista</option>
+                    <option selected>Pedro</option>
+                    <option>Federico</option>
+                    <option>Líder</option>
+                  </select>
+                  <a href="crosscheck.html" class="link-audit" title="Ir a auditar caso">Auditar</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-reporter="Pedro">
+              <td>
+                <span class="date-stamp">29/07/2026</span>
+                <span class="date-subtext">09:40 hs</span>
+              </td>
+              <td><span class="badge-platform">Booking</span></td>
+              <td class="id-code">34190112</td>
+              <td>Ocean View Resort</td>
+              <td><span class="badge-account">acc_bkg_03</span></td>
+              <td>Anna S.</td>
+              <td>
+                <div class="attachments-container">
+                  <a href="#" class="attachment-link">Img 1</a>
+                  <a href="#" class="attachment-link">Img 2</a>
+                </div>
+              </td>
+              <td><strong style="color: var(--text-muted);">Pedro</strong></td>
+              <td>
+                <div class="assignee-cell">
+                  <select class="select-assignee">
+                    <option selected>Bautista</option>
+                    <option>Pedro</option>
+                    <option>Federico</option>
+                    <option>Líder</option>
+                  </select>
+                  <a href="crosscheck.html" class="link-audit" title="Ir a auditar caso">Auditar</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-reporter="Federico">
+              <td>
+                <span class="date-stamp">28/07/2026</span>
+                <span class="date-subtext">18:22 hs</span>
+              </td>
+              <td><span class="badge-platform">TripAdvisor</span></td>
+              <td class="id-code">11045903</td>
+              <td>Urban Suite Hotel</td>
+              <td><span class="badge-account">acc_ta_02</span></td>
+              <td>John Doe</td>
+              <td>
+                <div class="attachments-container">
+                  <a href="#" class="attachment-link">Img 1</a>
+                  <a href="#" class="attachment-link">Img 2</a>
+                </div>
+              </td>
+              <td><strong style="color: var(--text-muted);">Federico</strong></td>
+              <td>
+                <div class="assignee-cell">
+                  <select class="select-assignee">
+                    <option>Bautista</option>
+                    <option>Pedro</option>
+                    <option>Federico</option>
+                    <option selected>Líder</option>
+                  </select>
+                  <a href="crosscheck.html" class="link-audit" title="Ir a auditar caso">Auditar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

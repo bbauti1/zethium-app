@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Panel de Correcciones</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/crosscheck.css">
+</head>
+<body>
+
+  <!-- Sidebar Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <span class="logo-icon">Z</span><span class="logo-text">ethium<span>.</span></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="sidebar-icon">⊞</span>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+      <a href="crosscheck.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-label">Panel Cross-Check</span>
+      </a>
+      <a href="metricas.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas Generales</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="correcciones.html" class="sidebar-link active">
+        <span class="sidebar-icon">✏️</span>
+        <span class="sidebar-label">Correcciones</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Envoltorio Principal -->
+  <main class="main-content">
+    <div class="container" style="margin-left:0; padding:0;">
+      <nav class="top-nav">
+        <a href="index.html" class="btn-back">
+          <span>←</span> Volver al Dashboard
+        </a>
+      </nav>
+
+      <header>
+        <div>
+          <h1 class="brand-title">Zethium <span>/ Panel de Correcciones</span></h1>
+          <p class="brand-subtitle">Revisa y soluciona las observaciones marcadas en la auditoría de Cross-Check</p>
+        </div>
+        <div>
+          <button class="btn-save-all" onclick="alert('Correcciones guardadas correctamente.')">
+            Guardar Cambios
+          </button>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Casos para Corrección</h2>
+          <span class="stats-badge" style="background-color: rgba(224, 108, 117, 0.15); color: #e06c75; border: 1px solid rgba(224, 108, 117, 0.3);">2 pendientes</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha Ingreso</th>
+                <th>Plataforma</th>
+                <th>ID Review</th>
+                <th>Establecimiento</th>
+                <th>Cuenta</th>
+                <th>Usuario</th>
+                <th>Capturas Orig.</th>
+                <th>Estado Cross-Check</th>
+                <th style="min-width: 220px;">Observaciones Auditoría</th>
+                <th>Respaldo Aud.</th>
+                <th style="text-align: center;">¿Corregido?</th>
+                <th>Evidencia / Captura</th>
+                <th style="min-width: 220px;">Notas de Corrección</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila 1 -->
+              <tr>
+                <td>
+                  <span class="date-stamp">28/07/2026</span>
+                  <span class="date-subtext">18:22 hs</span>
+                </td>
+                <td><span class="badge-platform">TripAdvisor</span></td>
+                <td class="id-code">11045903</td>
+                <td>Urban Suite Hotel</td>
+                <td><span class="badge-account">acc_ta_02</span></td>
+                <td>John Doe</td>
+                <td>
+                  <div class="attachments-container">
+                    <a href="#" class="attachment-link">Img 1</a>
+                    <a href="#" class="attachment-link">Img 2</a>
+                  </div>
+                </td>
+                <td><span class="badge-status status-error">Mal marcado</span></td>
+                <td><span class="static-text-muted">Encontrada en pág 2. Nombre abreviado.</span></td>
+                <td><a href="#" class="attachment-link">📎 Ver Respaldo</a></td>
+                <td style="text-align: center;">
+                  <input type="checkbox" class="correction-checkbox" id="check-1">
+                </td>
+                <td>
+                  <div class="file-btn-wrapper">
+                    <button class="btn-upload-subtle">📎 Adjuntar Evidencia</button>
+                    <input type="file" accept="image/*" onchange="this.previousElementSibling.innerText = '✅ Subida';">
+                  </div>
+                </td>
+                <td>
+                  <input type="text" class="table-input" placeholder="Detalla la corrección o motivo de falla...">
+                </td>
+              </tr>
+
+              <!-- Fila 2 -->
+              <tr>
+                <td>
+                  <span class="date-stamp">29/07/2026</span>
+                  <span class="date-subtext">10:15 hs</span>
+                </td>
+                <td><span class="badge-platform">Expedia</span></td>
+                <td class="id-code">89021482</td>
+                <td>Grand Hotel Central</td>
+                <td><span class="badge-account">acc_exp_01</span></td>
+                <td>Carlos M.</td>
+                <td>
+                  <div class="attachments-container">
+                    <a href="#" class="attachment-link">Img 1</a>
+                    <a href="#" class="attachment-link">Img 2</a>
+                  </div>
+                </td>
+                <td><span class="badge-status status-warning">Revisar con Líder</span></td>
+                <td><span class="static-text-muted">Duda sobre discrepancia en fecha de estadía.</span></td>
+                <td><span class="static-text-muted">—</span></td>
+                <td style="text-align: center;">
+                  <input type="checkbox" class="correction-checkbox" id="check-2">
+                </td>
+                <td>
+                  <div class="file-btn-wrapper">
+                    <button class="btn-upload-subtle">📎 Adjuntar Evidencia</button>
+                    <input type="file" accept="image/*" onchange="this.previousElementSibling.innerText = '✅ Subida';">
+                  </div>
+                </td>
+                <td>
+                  <input type="text" class="table-input" placeholder="Detalla la corrección o motivo de falla...">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
