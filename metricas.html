@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zethium | Métricas Generales</title>
+  <title>Zethium | Mis Métricas</title>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -31,8 +31,12 @@
         <span class="sidebar-label">Panel Cross-Check</span>
       </a>
       <a href="metricas.html" class="sidebar-link active">
-        <span class="sidebar-icon">📈</span>
-        <span class="sidebar-label">Métricas Generales</span>
+        <span class="sidebar-icon">📊</span>
+        <span class="sidebar-label">Mis Métricas</span>
+      </a>
+      <a href="mis-errores.html" class="sidebar-link">
+        <span class="sidebar-icon">🔍</span>
+        <span class="sidebar-label">Mis Errores</span>
       </a>
 
       <div class="sidebar-divider"></div>
@@ -41,132 +45,181 @@
         <span class="sidebar-icon">✏️</span>
         <span class="sidebar-label">Correcciones</span>
       </a>
+      <a href="metricas-lider.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas de Equipo</span>
+      </a>
     </nav>
   </aside>
 
   <div class="container">
     <nav class="top-nav">
       <a href="index.html" class="btn-back">
-        <span>←</span> Volver al Dashboard Principal
+        <span>←</span> Volver al Dashboard
       </a>
     </nav>
 
     <header>
-      <h1 class="brand-title">Zethium <span>/ Métricas</span></h1>
-      <p class="brand-subtitle">Resumen de volumen, calidad e indicadores semanales por agente</p>
+      <h1 class="brand-title">Zethium <span>/ Mi Rendimiento</span></h1>
+      <p class="brand-subtitle">Análisis personal de efectividad, precisión y puntos de mejora</p>
     </header>
 
-    <!-- Barra de Filtro -->
+    <!-- Filtros de Período -->
     <section class="filter-bar">
       <div class="filter-group">
         <div class="field-item">
-          <label for="monthSelect">Mes a auditar</label>
-          <select id="monthSelect" class="filter-control">
-            <option value="2026-07" selected>Julio 2026</option>
+          <label for="agentMonthSelect">Mes a Auditar</label>
+          <select id="agentMonthSelect" class="filter-control">
+            <option value="2026-08" selected>Agosto 2026</option>
+            <option value="2026-07">Julio 2026</option>
             <option value="2026-06">Junio 2026</option>
-            <option value="2026-05">Mayo 2026</option>
           </select>
         </div>
       </div>
 
       <div class="filter-group">
-        <span class="section-label" style="margin-bottom: 0; align-self: center;">Filtrar por Período:</span>
         <div class="quick-date-pills">
-          <button class="pill-btn active">Todo el Mes</button>
-          <button class="pill-btn">Semana 1</button>
-          <button class="pill-btn">Semana 2</button>
-          <button class="pill-btn">Semana 3</button>
-          <button class="pill-btn">Semana 4</button>
+          <button class="pill-btn active">Mes Actual</button>
+          <button class="pill-btn">Última Semana</button>
         </div>
       </div>
     </section>
 
-    <!-- Tarjetas KPI -->
+    <!-- Tarjetas KPI Personales -->
     <section class="kpi-grid">
       <div class="kpi-card">
-        <span class="kpi-title">Reviews Totales</span>
-        <span class="kpi-value">1,845</span>
-        <span class="kpi-subtext">+8% vs. el mes anterior</span>
+        <span class="kpi-title">Procesados por Mí</span>
+        <span class="kpi-value">412</span>
+        <span class="kpi-subtext">Cargas registradas este mes</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-title">Errores Críticos</span>
-        <span class="kpi-value" style="color: #ef4444;">2</span>
-        <span class="kpi-subtext">-50% vs. el mes anterior</span>
+        <span class="kpi-title">Tasa de Efectividad</span>
+        <span class="kpi-value" style="color: #10b981;">98.5%</span>
+        <span class="kpi-subtext">Objetivo: > 95%</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-title">Errores Menores</span>
-        <span class="kpi-value" style="color: #f59e0b;">7</span>
-        <span class="kpi-subtext">Calidad dentro del rango</span>
+        <span class="kpi-title">Mis Errores Críticos</span>
+        <span class="kpi-value" style="color: #10b981;">0</span>
+        <span class="kpi-subtext">¡Excelente precisión!</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-title">Tasa de Confirmación</span>
-        <span class="kpi-value">94.2%</span>
-        <span class="kpi-subtext">Calidad global de audiciones</span>
+        <span class="kpi-title">Mis Errores Leves</span>
+        <span class="kpi-value" style="color: #f59e0b;">2</span>
+        <span class="kpi-subtext">Ajustes menores requeridos</span>
       </div>
     </section>
 
-    <!-- Gráficos -->
+    <!-- Gráficos Personales con Indicadores en la Base -->
     <section class="charts-grid">
+      
+      <!-- Gráfico 1: Volumen por Plataforma -->
       <div class="chart-card">
-        <h2 class="chart-title">Distribución por Plataforma</h2>
-        <canvas id="platformChart"></canvas>
+        <h2 class="chart-title">Mi Volumen por Plataforma</h2>
+        <canvas id="agentPlatformChart"></canvas>
+        
+        <!-- Métricas inferiores -->
+        <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); text-align: center;">
+          <div>
+            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Canal Principal</span>
+            <strong style="font-size: 1rem; color: var(--text-primary);">Expedia (45%)</strong>
+          </div>
+          <div style="border-left: 1px solid var(--border-color); padding-left: 1.5rem;">
+            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Plataformas Activas</span>
+            <strong style="font-size: 1rem; color: var(--text-primary);">4 OTAs</strong>
+          </div>
+        </div>
       </div>
+
+      <!-- Gráfico 2: Evolución Semanal de Calidad -->
       <div class="chart-card">
-        <h2 class="chart-title">Comparativa de Errores por Semana</h2>
-        <canvas id="activityChart"></canvas>
+        <h2 class="chart-title">Mi Evolución Semanal de Calidad</h2>
+        <canvas id="agentTrendChart"></canvas>
+
+        <!-- Métricas inferiores -->
+        <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); text-align: center;">
+          <div>
+            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Pico Máximo</span>
+            <strong style="font-size: 1.1rem; color: #10b981;">99.0%</strong>
+          </div>
+          <div style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 0 1.25rem;">
+            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Promedio</span>
+            <strong style="font-size: 1.1rem; color: var(--text-primary);">97.7%</strong>
+          </div>
+          <div>
+            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Tendencia</span>
+            <strong style="font-size: 1.1rem; color: #10b981;">↑ +2.5%</strong>
+          </div>
+        </div>
       </div>
+
     </section>
 
-    <!-- Tabla por Agente -->
+    <!-- Panel de Insights y Puntos a Mejorar -->
     <main class="card">
-      <h2 class="chart-title">Rendimiento e Indicadores de Calidad por Agente</h2>
+      <div class="card-header">
+        <h2 class="card-title">💡 Diagnóstico de Mejora e Insights</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
+        
+        <div style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #10b981;">
+          <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Puntos Fuertes</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+            Llevás 3 semanas consecutivas sin cometer errores críticos. Excelente consistencia al verificar los IDs numéricos de las reviews.
+          </p>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+          <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Oportunidad de Mejora</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+            Los 2 errores leves se concentraron en cargas de <strong>Expedia</strong> (selección de cuenta). Prestar atención doble al campo de cuenta al auditar esta plataforma.
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Historial Reciente de la Sesión -->
+    <section class="card" style="margin-top: 1.5rem;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 class="card-title">Últimos Cross-Checks Realizados</h2>
+        <a href="crosscheck.html" class="btn-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem; text-decoration: none;">Ir al Panel</a>
+      </div>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Agente</th>
-              <th>Errores Críticos</th>
-              <th>Errores Menores</th>
-              <th>Cross-Checks Realizados</th>
-              <th>Calidad / Efectividad</th>
+              <th>Fecha y Hora</th>
+              <th>ID Review</th>
+              <th>Plataforma</th>
+              <th>Resultado</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Bautista</strong></td>
-              <td><span style="color: #10b981; font-weight: 700;">0</span></td>
-              <td>2</td>
-              <td>32</td>
-              <td>98%</td>
+              <td><span class="date-stamp">Hoy, 14:30</span></td>
+              <td class="id-code">89021482</td>
+              <td><span class="badge-platform">Expedia</span></td>
+              <td><span class="badge-status status-ok">Verificado</span></td>
             </tr>
             <tr>
-              <td><strong>Pedro</strong></td>
-              <td><span style="color: #ef4444; font-weight: 700;">1</span></td>
-              <td>3</td>
-              <td>29</td>
-              <td>95%</td>
+              <td><span class="date-stamp">Hoy, 14:15</span></td>
+              <td class="id-code">34190112</td>
+              <td><span class="badge-platform">Booking</span></td>
+              <td><span class="badge-status status-warning">Reportado (Leve)</span></td>
             </tr>
             <tr>
-              <td><strong>Federico</strong></td>
-              <td><span style="color: #ef4444; font-weight: 700;">1</span></td>
-              <td>2</td>
-              <td>25</td>
-              <td>92%</td>
-            </tr>
-            <tr>
-              <td><strong>Líder</strong></td>
-              <td><span style="color: #10b981; font-weight: 700;">0</span></td>
-              <td>0</td>
-              <td>56</td>
-              <td>100%</td>
+              <td><span class="date-stamp">Ayer, 17:45</span></td>
+              <td class="id-code">99201922</td>
+              <td><span class="badge-platform">Google Reviews</span></td>
+              <td><span class="badge-status status-ok">Verificado</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-    </main>
+    </section>
   </div>
 
   <script src="js/app.js"></script>
-  <script src="js/metric-charts.js"></script>
+  <script src="js/agent-charts.js"></script>
 </body>
 </html>

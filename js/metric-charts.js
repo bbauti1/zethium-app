@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const platformCtx = document.getElementById('platformChart');
   const activityCtx = document.getElementById('activityChart');
 
+  // Gráfico de Torta: Distribución Global por Plataforma
   if (platformCtx && typeof Chart !== 'undefined') {
     new Chart(platformCtx, {
       type: 'doughnut',
@@ -15,36 +16,56 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: '#c4b5fd' } }
+          legend: { 
+            position: 'bottom', 
+            labels: { color: '#c4b5fd', padding: 15, font: { family: 'Inter' } } 
+          }
         }
       }
     });
   }
 
+  // Gráfico de Barras: Comparativa Semanal de Errores Críticos vs. Leves
   if (activityCtx && typeof Chart !== 'undefined') {
     new Chart(activityCtx, {
       type: 'bar',
       data: {
         labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
-        datasets: [{
-          label: 'Errores Críticos',
-          data: [3, 1, 0, 2],
-          backgroundColor: '#ef4444'
-        }, {
-          label: 'Errores Menores',
-          data: [5, 8, 4, 7],
-          backgroundColor: '#f59e0b'
-        }]
+        datasets: [
+          {
+            label: 'Errores Críticos',
+            data: [3, 1, 0, 2],
+            backgroundColor: '#ef4444',
+            borderRadius: 4
+          }, 
+          {
+            label: 'Errores Leves',
+            data: [5, 8, 4, 7],
+            backgroundColor: '#f59e0b',
+            borderRadius: 4
+          }
+        ]
       },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: '#c4b5fd' } }
+          legend: { 
+            position: 'bottom', 
+            labels: { color: '#c4b5fd', padding: 15, font: { family: 'Inter' } } 
+          }
         },
         scales: {
-          x: { ticks: { color: '#8b80b6' }, grid: { display: false } },
-          y: { ticks: { color: '#8b80b6' }, grid: { color: 'rgba(157, 78, 223, 0.1)' } }
+          x: { 
+            ticks: { color: '#8b80b6' }, 
+            grid: { display: false } 
+          },
+          y: { 
+            ticks: { color: '#8b80b6', stepSize: 2 }, 
+            grid: { color: 'rgba(157, 78, 223, 0.1)' } 
+          }
         }
       }
     });

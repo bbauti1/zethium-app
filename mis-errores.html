@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Mis Errores Reportados</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <span class="logo-icon">Z</span><span class="logo-text">ethium<span>.</span></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="sidebar-icon">⊞</span>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+      <a href="crosscheck.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-label">Panel Cross-Check</span>
+      </a>
+      <a href="metricas.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Mis Métricas</span>
+      </a>
+      <a href="mis-errores.html" class="sidebar-link active">
+        <span class="sidebar-icon">🔍</span>
+        <span class="sidebar-label">Mis Errores</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="correcciones.html" class="sidebar-link">
+        <span class="sidebar-icon">✏️</span>
+        <span class="sidebar-label">Correcciones</span>
+      </a>
+      <a href="metricas-lider.html" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-label">Métricas de Equipo</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="index.html" class="btn-back">
+        <span>←</span> Volver al Dashboard
+      </a>
+    </nav>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div>
+        <h1 class="brand-title">Zethium <span>/ Mis Errores Reportados</span></h1>
+        <p class="brand-subtitle">Seguimiento de incidencias enviadas</p>
+      </div>
+
+      <!-- Botón para reportar un nuevo error -->
+      <a href="reportar-error.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+        <span>+</span> Reportar Error
+      </a>
+    </header>
+
+    <main class="card">
+      <div class="card-header">
+        <h2 class="card-title">Historial de Reportes</h2>
+        <span class="stats-badge">2 reportes</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>ID Review</th>
+              <th>OTA</th>
+              <th>Establecimiento</th>
+              <th>Cuenta</th>
+              <th>Severidad</th>
+              <th>Razón</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="date-stamp">03/08/2026</span></td>
+              <td class="id-code">89021482</td>
+              <td><span class="badge-platform">Expedia</span></td>
+              <td>Grand Hotel Central</td>
+              <td><span class="badge-account">acc_exp_01</span></td>
+              <td><span class="badge-status status-error">Crítico</span></td>
+              <td>ID duplicado en planilla general</td>
+              <td><span class="badge-status status-warning">En revisión</span></td>
+            </tr>
+            <tr>
+              <td><span class="date-stamp">01/08/2026</span></td>
+              <td class="id-code">34190112</td>
+              <td><span class="badge-platform">Booking</span></td>
+              <td>Ocean View Resort</td>
+              <td><span class="badge-account">acc_bkg_03</span></td>
+              <td><span class="badge-status status-warning">Leve</span></td>
+              <td>Typo en el nombre del usuario</td>
+              <td><span class="badge-status status-ok">Solucionado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

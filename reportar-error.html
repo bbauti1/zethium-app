@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zethium | Reportar Error</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body class="login-page">
+
+  <div class="form-container">
+    <div class="form-header">
+      <h1 class="form-title">Reportar Error</h1>
+      <a href="mis-errores.html" class="btn-back">← Cancelar y Volver</a>
+    </div>
+
+    <form onsubmit="event.preventDefault(); alert('Error reportado con éxito'); window.location.href='mis-errores.html';">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="platform">Plataforma / OTA</label>
+          <select id="platform" required>
+            <option value="" disabled selected>Seleccionar OTA...</option>
+            <option value="Expedia">Expedia</option>
+            <option value="Booking">Booking</option>
+            <option value="TripAdvisor">TripAdvisor</option>
+            <option value="Airbnb">Airbnb</option>
+            <option value="Google Reviews">Google Reviews</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewId">ID Review (Solo Números)</label>
+          <input 
+            type="text" 
+            id="reviewId" 
+            placeholder="ej: 89021482" 
+            pattern="[0-9]+" 
+            inputmode="numeric" 
+            title="Ingrese únicamente caracteres numéricos" 
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="hotelName">Establecimiento</label>
+          <input type="text" id="hotelName" placeholder="ej: Grand Hotel Central" required>
+        </div>
+
+        <div class="form-group">
+          <label for="account">Cuenta</label>
+          <input type="text" id="account" placeholder="ej: acc_exp_01" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="severity">Nivel de Severidad</label>
+          <select id="severity" required>
+            <option value="" disabled selected>Seleccionar severidad...</option>
+            <option value="leve">Error Leve (Ej: error tipográfico, tag erróneo)</option>
+            <option value="critico">Error Crítico (Ej: ID duplicado, dato falso, no carga)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="reason">Razón del Error / Detalle</label>
+          <input type="text" id="reason" placeholder="Describe brevemente la anomalía detectada..." required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Adjuntar Evidencia (Capturas de Pantalla)</label>
+          <div class="file-input-wrapper">
+            <span class="file-label-text">Haz clic o arrastra las imágenes aquí</span>
+            <input type="file" multiple accept="image/*">
+          </div>
+        </div>
+
+        <!-- Botón Centrado dentro de la tarjeta -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Enviar Reporte de Error</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
